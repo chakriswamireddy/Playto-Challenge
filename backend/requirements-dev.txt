@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest==8.1.0
+pytest-django==4.8.0
+factory-boy==3.3.0
+coverage==7.4.0
+black==24.3.0
+flake8==7.0.0
