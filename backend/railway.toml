@@ -1,0 +1,30 @@
+# Railway service configuration
+# ─────────────────────────────────────────────────────────────────────────────
+# This repo is deployed as THREE separate Railway services from the same image.
+# In the Railway dashboard, set Root Directory = "backend" for every service.
+#
+# Service │ PROCESS_TYPE env var │ Start command (auto via entrypoint)
+# ────────┼──────────────────────┼─────────────────────────────────────
+# web     │ web   (default)      │ gunicorn  — exposed on $PORT
+# worker  │ worker               │ celery worker
+# beat    │ beat                 │ celery beat
+#
+# Required Railway Variables (set once, shared via Reference Variables):
+#   DJANGO_SECRET_KEY       — long random string
+#   DJANGO_SETTINGS_MODULE  — config.settings.production
+#   DJANGO_ALLOWED_HOSTS    — your-app.up.railway.app
+#   CSRF_TRUSTED_ORIGINS    — https://your-app.up.railway.app
+#   DATABASE_URL            — auto-injected by Railway Postgres plugin
+#   REDIS_URL               — auto-injected by Railway Redis plugin
+# ─────────────────────────────────────────────────────────────────────────────
+
+[build]
+  builder = "dockerfile"
+  dockerfilePath = "Dockerfile"
+
+[deploy]
+  startCommand = "bash entrypoint.sh"
+  healthcheckPath = "/health/"
+  healthcheckTimeout = 100
+  restartPolicyType = "on_failure"
+  restartPolicyMaxRetries = 3

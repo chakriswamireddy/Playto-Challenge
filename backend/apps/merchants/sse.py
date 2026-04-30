@@ -64,7 +64,7 @@ def _sse(event_type: str, data: dict) -> str:
 def _stream_redis(merchant: Merchant):
     import redis as redis_lib
 
-    redis_url = getattr(settings, 'CELERY_BROKER_URL', 'redis://localhost:6379/0')
+    redis_url = getattr(settings, 'REDIS_URL', getattr(settings, 'CELERY_BROKER_URL', 'redis://localhost:6379/0'))
     r = redis_lib.from_url(redis_url)
     pubsub = r.pubsub(ignore_subscribe_messages=True)
     channel = f"dashboard.{merchant.id}"
@@ -144,7 +144,7 @@ def merchant_dashboard_stream(request, merchant_id):
     # Pick Redis pub/sub when Redis is reachable, fall back to DB polling.
     try:
         import redis as redis_lib
-        redis_url = getattr(settings, 'CELERY_BROKER_URL', 'redis://localhost:6379/0')
+        redis_url = getattr(settings, 'REDIS_URL', getattr(settings, 'CELERY_BROKER_URL', 'redis://localhost:6379/0'))
         probe = redis_lib.from_url(redis_url)
         probe.ping()
         probe.close()

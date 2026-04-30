@@ -19,7 +19,7 @@ def publish_dashboard_event(merchant_id: int, event_type: str) -> None:
         import redis
         from django.conf import settings
 
-        redis_url = getattr(settings, 'CELERY_BROKER_URL', 'redis://localhost:6379/0')
+        redis_url = getattr(settings, 'REDIS_URL', getattr(settings, 'CELERY_BROKER_URL', 'redis://localhost:6379/0'))
         r = redis.from_url(redis_url)
         payload = json.dumps({'event_type': event_type})
         r.publish(f'{CHANNEL_PREFIX}.{merchant_id}', payload)

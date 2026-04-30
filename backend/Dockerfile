@@ -12,4 +12,14 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
+RUN chmod +x entrypoint.sh
+
 EXPOSE 8000
+
+# Override PROCESS_TYPE in each Railway service:
+#   web    → PROCESS_TYPE=web    (default)
+#   worker → PROCESS_TYPE=worker
+#   beat   → PROCESS_TYPE=beat
+ENV PROCESS_TYPE=web
+
+ENTRYPOINT ["bash", "entrypoint.sh"]

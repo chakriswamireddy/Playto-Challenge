@@ -20,7 +20,8 @@ export default function MerchantSelector({ value, onChange }) {
         <option value="" disabled>
           {isLoading ? 'Loading merchants…' : isError ? 'Error loading' : 'Select merchant'}
         </option>
-        {merchants.map((m) => (
+        
+        { merchants.length> 0 &&  merchants.map((m) => (
           <option key={m.id} value={m.id}>
             {m.name}
           </option>
